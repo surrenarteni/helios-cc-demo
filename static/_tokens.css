@@ -1,0 +1,166 @@
+/* =====================================================================
+   Quantium Design System — Colors + Type Tokens
+   Source: Figma "Claude Design - Masterbrand.fig" + Quantium_16.9.pptx
+   ===================================================================== */
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300;
+  src: url("./fonts/Roboto-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/Roboto-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  src: url("./fonts/Roboto-Medium.ttf") format("truetype");
+}
+
+:root {
+  /* --- Primary palette (monochromatic, backgrounds + graphics + text) --- */
+  --q-white:            #ffffff;  /* Bright White */
+  --q-black:            #000006;  /* Quantium Black */
+  --q-chrome:           #ece8e4;  /* Quantium Chrome — soft warm paper */
+
+  /* --- Secondary palette (monochromatic greys, used in charts + graphics) */
+  --q-warm-grey:        #bcb5ac;
+  --q-dark-warm-grey:   #736e68;
+  --q-light-grey:       #c7c5c4;
+  --q-grey:             #93908e;
+  --q-dark-grey:        #4a4a4e;
+
+  /* --- Spectrum palette (9 colours — charts, headings, Q.Product accents) --- */
+  --q-blue:             #3f69ae;  /* Q.Blue */
+  --q-cyan:             #44b6c5;  /* Q.Cyan */
+  --q-turquoise:        #44d5a3;  /* Q.Turquoise */
+  --q-green:            #80df7c;  /* Q.Green */
+  --q-yellow:           #eacb79;  /* Q.Yellow */
+  --q-orange:           #ef9c48;  /* Q.Orange */
+  --q-coral:            #ef6348;  /* Q.Coral */
+  --q-burgundy:         #c96478;  /* Q.Burgundy */
+  --q-violet:           #8f73be;  /* Q.Violet */
+
+  /* --- Semantic aliases --- */
+  --bg:                 var(--q-white);
+  --bg-alt:             var(--q-chrome);
+  --bg-inverse:         var(--q-black);
+  --fg:                 var(--q-black);
+  --fg-muted:           #333333;      /* Secondary text (from figma) */
+  --fg-subtle:          var(--q-dark-warm-grey);
+  --fg-inverse:         var(--q-white);
+  --border:             var(--q-warm-grey);
+  --border-subtle:      #c7c5c4;
+  --accent:             var(--q-blue);
+
+  /* --- Type --- */
+  --font-sans:          "Roboto", "Arial", system-ui, sans-serif;
+  --font-display:       "Quantium Pro", "Roboto", sans-serif; /* pro is licensed; Roboto is fallback */
+
+  --fw-light:           300;
+  --fw-regular:         400;
+  --fw-medium:          500;
+  --fw-bold:            700;
+
+  /* Figma-observed type scale (brochure/web, 1440 grid) */
+  --fs-display:         76px;   /* "Primary" / "Spectrum" vertical labels */
+  --fs-h1:              48px;
+  --fs-h2:              32px;
+  --fs-h3:              24px;   /* page subtitle style */
+  --fs-h4:              20px;   /* small section subtitle */
+  --fs-body:            18px;   /* default body */
+  --fs-caption:         14px;
+  --fs-micro:           12px;
+
+  --lh-display:         1.1;
+  --lh-heading:         1.25;
+  --lh-body:            1.5;    /* 18/27 in Figma */
+
+  /* --- Space scale (8pt grid used in Figma) --- */
+  --sp-1:               4px;
+  --sp-2:               8px;
+  --sp-3:               12px;
+  --sp-4:               16px;
+  --sp-5:               24px;
+  --sp-6:               32px;
+  --sp-7:               48px;
+  --sp-8:               64px;
+  --sp-9:               90px;   /* Figma uses 90px page padding top/bottom */
+  --sp-10:              104px;  /* Figma left gutter on 1440 */
+
+  /* --- Radii --- */
+  --radius-sm:          2px;
+  --radius-md:          4px;
+  --radius-lg:          8px;
+  --radius-pill:        999px;
+
+  /* --- Shadow (sparing, very soft; Figma uses 10% black) --- */
+  --shadow-sm:          0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:          0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg:          0 12px 32px rgba(0,0,0,0.10);
+
+  /* --- Layout rails --- */
+  --page-max:           1440px;
+  --page-gutter:        104px;   /* Figma leftmost content x */
+}
+
+/* Base typographic elements ------------------------------------------------ */
+body {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);   /* Roboto regular for headings — per guidelines */
+  color: var(--fg);
+  margin: 0;
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); line-height: var(--lh-display); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); font-weight: var(--fw-medium); }
+h4 { font-size: var(--fs-h4); font-weight: var(--fw-medium); }
+
+p { margin: 0 0 var(--sp-4) 0; text-wrap: pretty; }
+
+strong, b, em.q-emphasis {
+  font-weight: var(--fw-medium);     /* Quantium uses Roboto Medium for emphasis */
+  font-style: normal;
+}
+
+small { font-size: var(--fs-caption); }
+
+a {
+  color: var(--q-black);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--q-blue); }
+
+/* Utility classes mirroring Figma naming --------------------------------- */
+.q-display       { font-size: var(--fs-display); font-weight: var(--fw-medium); line-height: var(--lh-display); }
+.q-h1            { font-size: var(--fs-h1);  font-weight: var(--fw-regular); }
+.q-h2            { font-size: var(--fs-h2);  font-weight: var(--fw-regular); }
+.q-subtitle      { font-size: var(--fs-h3);  font-weight: var(--fw-medium); color: var(--fg-muted); }
+.q-body          { font-size: var(--fs-body); font-weight: var(--fw-light);   line-height: var(--lh-body); }
+.q-body-em       { font-size: var(--fs-body); font-weight: var(--fw-medium);  line-height: var(--lh-body); }
+.q-caption       { font-size: var(--fs-caption); color: var(--fg-muted); }
+.q-micro         { font-size: var(--fs-micro); letter-spacing: 0.02em; text-transform: uppercase; }
+
+/* Backgrounds ------------------------------------------------------------- */
+.bg-white    { background: var(--q-white);  color: var(--q-black); }
+.bg-black    { background: var(--q-black);  color: var(--q-white); }
+.bg-chrome   { background: var(--q-chrome); color: var(--q-black); }

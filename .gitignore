@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+.venv/
+venv/
+.DS_Store
+railway_sample/
